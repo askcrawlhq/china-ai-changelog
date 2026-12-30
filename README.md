@@ -1,6 +1,6 @@
 # 国内 AI 变化日志：DeepSeek、元宝、Kimi、文心哪天变了什么
 
-做 AI 搜索监测、GEO 或者自己采回答的人，最怕平台悄悄改了，报表上看着像涨跌。这里一条条记：**哪天、哪家、变了什么、你的程序要改哪。** 每条都有官方原文，或者前后两份实测。豆包、千问也在盯，核实一条加一条。
+做 AI 搜索监测、GEO 或者自己采回答的人，最怕平台悄悄改了，报表上看着像涨跌。这里一条条记：**哪天、哪家、变了什么、你的程序要改哪。** 每条都有官方原文，或者前后两份实测。豆包也在盯，核实一条加一条。
 
 最近更新：2026-12-30 · [下载 CSV](changes.csv) · 想第一时间知道，点右上角 **Watch**
 
@@ -12,6 +12,7 @@
 | 2026-12-14 | DeepSeek<br>网页、App、接口 | 换成 DeepSeek-V4.1-Flash-1214 | 看趋势在这天断开，前后不是同一个模型答的。接口里的模型名一直叫 deepseek-flash，看不出换过，要自己记日期。 |
 | 2026-11-13 | DeepSeek<br>接口 | 官方接口能打开联网搜索，自动搜网页并附引用作答 | 接口的回答从这天起也能带来源。和 App、网页的分开记，开没开搜索、开没开思考都写进每条记录。 |
 | 2026-11-13 | 腾讯元宝<br>App（iOS 2.93.0） | 多款商品集中展示，点开到商品列表页 | 按“一段文字配一张卡”写的解析要重查，确认每款都取到、顺序没乱。点开的是列表页，别当成某一款商品的链接。 |
+| 2026-11-11（App），11-16（接口） | 千问<br>App、官方接口 | App 的“千问Go!”用上 Qwen4-Max 预览版，官方接口随后上线正式版 qwen4-max | App 的每条记录写明是不是用“千问Go!”问的，两种回答分开比。接口里模型名写 qwen4-max-preview 的，11 月 25 日起答的是正式版，前后也要分开看。 |
 | 2026-11-11 | 元宝搜索（腾讯）<br>网页 so.qq.com | 新入口上线：结果页有“AI 总结”，能进“AI 模式”接着问 | 它和元宝 App、元宝网页不是同一个页面，数据单独记。能搜到公众号文章和视频号内容，做这两样的品牌值得单看。 |
 | 2026-11-04 | 腾讯元宝<br>App、电脑版、网页 | 可以选 Hy4 模型 | 同一道题选的模型不同，回答不能放在一起算。没记模型的旧数据，11 月 4 日前后分开看。 |
 | 2026-10-17 | DeepSeek<br>网页、接口 | 官方说网页端和接口的搜索都用自研搜索引擎，会过滤 SEO 作弊、GEO 操纵和低质 AI 内容 | 自己的文章突然从来源里消失，先查是整个网站都没了，还是只少这一篇；整站都没了，先看内容是不是批量铺的，别急着改单篇。官方没写网页端是哪天换过去的。 |
@@ -26,6 +27,7 @@
 - **DeepSeek，2026-12-14**：官方更新日志：“官方网页端、APP 与 API 模型已同步变更为新模型”。 [原文](https://api-docs.deepseek.com/zh-cn/updates/)
 - **DeepSeek，2026-11-13，联网搜索**：官方更新日志：“打开 deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答”。 [原文](https://api-docs.deepseek.com/zh-cn/updates/)
 - **腾讯元宝，2026-11-13**：App Store 版本说明：“商品推荐展示升级，多款商品集中呈现，浏览对比更方便，点击即可直达商品列表页”。 [原文](https://apps.apple.com/cn/app/id6480446430)
+- **千问，2026-11-11 和 11-16**：千问官方 11 月 11 日宣布 App 接入预览版（北京商报报道）；阿里云模型发布记录：“该模型已于 2026 年 11 月 25 日下线，原模型 ID 的请求自动路由至 Qwen4-Max”。 [发布记录](https://help.aliyun.com/zh/model-studio/newly-released-models) · [北京商报报道](https://m.21jingji.com/article/20261111/herald/dd518ec107983b77da1379529bcb921b.html)
 - **元宝搜索（腾讯），2026-11-11**：腾讯新闻刊载的发布稿。 [原文](https://news.qq.com/rain/a/20261111A09JD100)
 - **腾讯元宝，2026-11-04**：腾讯发布稿；iOS 2.92.0 版本说明写着“Hy4 模型上线”。 [原文](https://news.qq.com/rain/a/20261104A074Z600)
 - **DeepSeek，2026-10-17，自研搜索**：官方更新日志：“针对 SEO 作弊、GEO 操纵和低质 AIGC，我们通过严格的识别机制进行过滤”。 [原文](https://api-docs.deepseek.com/zh-cn/updates/)
@@ -54,7 +56,7 @@ def clean(url: str) -> str:
 
 ## English
 
-Dated changes in Chinese AI assistants (DeepSeek, Yuanbao, Kimi, ERNIE and others) that affect anyone tracking AI answers. The CSV has English columns.
+Dated changes in Chinese AI assistants (DeepSeek, Yuanbao, Kimi, Qwen, Baidu and others) that affect anyone tracking AI answers. The CSV has English columns.
 
 | Date | Platform | Change | What to do |
 |---|---|---|---|
@@ -64,6 +66,7 @@ Dated changes in Chinese AI assistants (DeepSeek, Yuanbao, Kimi, ERNIE and other
 | 2026-12-14 | DeepSeek | Web, app and API all moved to DeepSeek-V4.1-Flash-1214 | Break your trend line here. The API model name stays deepseek-flash, so log the date yourself. |
 | 2026-11-13 | DeepSeek | The official API can now search the web and cite sources | Keep API answers apart from app and web answers, and log whether search and thinking were on. |
 | 2026-11-13 | Yuanbao (Tencent) | Yuanbao app groups products together and links to a product list page | Re-check parsers that expect one card per paragraph; the link is a list, not one product. |
+| 2026-11-11 (app), 11-16 (API) | Qwen (Alibaba) | Qwen4-Max preview reached the Qwen app's Qwen Go! mode; the official API then added qwen4-max | Log whether an app answer used Qwen Go!. API calls to qwen4-max-preview have been answered by qwen4-max since 25 November, so split data there. |
 | 2026-11-11 | Yuanbao Search (Tencent) | Tencent opened Yuanbao Search (so.qq.com) with AI summaries and an AI mode | Treat it as its own surface, separate from the Yuanbao app and website. |
 | 2026-11-04 | Yuanbao (Tencent) | Yuanbao added the Hy4 model | Record the model for each answer; split older data at 4 November. |
 | 2026-10-17 | DeepSeek | DeepSeek says web and API search both run on its own engine, which filters SEO spam, GEO manipulation and low-quality AI content | If your pages vanish from sources, check whether the whole site is gone before you edit a single article. |
